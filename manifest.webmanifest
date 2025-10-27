@@ -1,0 +1,16 @@
+{
+  "name": "For My Princess 💗",
+  "short_name": "Princess 💗",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FFF7F0",
+  "theme_color": "#FF6B9A",
+  "icons": [
+    {
+      "src": "./assets/icons/ic_app_heart.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFE7EB">
+  <title>For My Princess 💗</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/ic_app_heart.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icons/ic_app_heart.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+  <!-- Optional Lottie: if available, we use it; otherwise CSS pulse fallback -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+  <div id="app">
+    <div class="sparkles" aria-hidden="true"></div>
+
+    <main class="card">
+      <!-- Home Screen -->
+      <section id="screen-home" role="region" aria-label="Home screen">
+        <h1 class="top-label">Hey Princess…bad day? Let me make it a little better 💗</h1>
+        <p id="quoteLabel" class="quote" aria-live="polite"></p>
+        <button id="hugButton" class="btn primary" aria-label="Tap for a hug, double tap to hear comforting message">
+          Tap for a Hug 🤍
+        </button>
+        <button id="kissButton" class="btn primary" aria-label="Tap for a kiss">
+          Tap for a Kiss 😘
+        </button>
+        <div class="links-row">
+          <button id="to-surprises" class="btn link">Cute Surprises 💌</button>
+          <button id="to-message" class="btn link">Message from Me 💞</button>
+          <button id="to-exit" class="btn link">Exit</button>
+        </div>
+      </section>
+
+      <!-- Hug Screen -->
+      <section id="screen-hug" class="hidden" role="region" aria-label="Hug screen">
+        <button class="btn icon back" id="back-from-hug" aria-label="Back">✕</button>
+        <div class="hug-gif">
+          <img id="hugGif" alt="Cute animation" class="hidden" />
+        </div>
+        <p id="hugMessageLabel" class="hug-message" aria-live="polite" tabindex="0"></p>
+        <p class="subtle-note">Tap message to see another one.</p>
+        <div class="hug-actions">
+          <button class="btn" id="hugBack">Back</button>
+        </div>
+      </section>
+
+      <!-- Cute Surprises Screen -->
+      <section id="screen-surprises" class="hidden" role="region" aria-label="Cute Surprises">
+        <button class="btn icon back" id="back-from-surprises" aria-label="Back">✕</button>
+        <h2> Cute Surprises 💌</h2>
+        <div class="surprise">
+          <img id="surpriseImage" src="./assets/placeholders/doodle_hug.svg" alt="Cute surprise">
+          <p id="surpriseText"></p>
+        </div>
+        <button id="surpriseAgain" class="btn primary">Surprise me again ✨</button>
+      </section>
+
+      <!-- Message from Me Screen -->
+      <section id="screen-message" class="hidden" role="region" aria-label="Message from me">
+        <button class="btn icon back" id="back-from-message" aria-label="Back">✕</button>
+        <h2>From me — with all my heart</h2>
+        <div class="message-gif">
+          <img id="messageGif" alt="Cute animation" class="hidden" />
+        </div>
+        <pre class="note">
+Hey love,
+I wanted to make something gentle, just for you,something that feels like comfort when you need it most.
+You’ve been holding so much, and I just want you to know it’s okay to rest for a bit.
+You don’t have to be strong right now. You don’t have to smile if it’s hard.
+Just breathe. Let yourself be cared for. You deserve that and so much more.
+You’re such a gentle, beautiful soul, my princess. The world’s lucky to have you — and I’m luckier still.
+— Your Prince 💛
+        </pre>
+        <div class="footer-made">Made with love by Kari — for Ann, my princess.</div>
+      </section>
+
+      <!-- Exit Screen -->
+      <section id="screen-exit" class="hidden" role="region" aria-label="Exit">
+        <button class="btn icon back" id="back-from-exit" aria-label="Back">✕</button>
+        <h2>Rest well, my love. Tomorrow will be gentler. 💫</h2>
+        <p class="subtext">Close the app when you're ready. I'll be right here.</p>
+      </section>
+    </main>
+  </div>
+
+  <noscript>This app needs JavaScript to feel cozy and animated.</noscript>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js');
+      });
+    }
+  </script>
+</body>
+</html>
